@@ -3,10 +3,11 @@
 	<head>
 		<meta charset="UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<title>About Us | LIS 500 Project 2</title>
+		<title>About | LIS 500</title>
 		<link rel="stylesheet" href="stylepage.css">
 	</head>
 	<body class="site-refresh site-inner">
+	<a class="skip-link" href="#main-content">Skip to content</a>
 		<!--
 		LS: This is our About Us page. I took most of the content from what we wrote for Project 1 and turned it into
 		an actual web page. I copied the header and nav straight from Anirudha's home page so everything looks the same
@@ -20,37 +21,22 @@
 
 		<header class="site-header"><div class="page-width site-header-inner">
  <a class="site-brand" href="index.html"><span class="brand-mark">LIS<span>500</span></span><span class="brand-caption">CODE <span class="brand-divider">/</span> POWER</span></a>
- <nav aria-label="Main navigation"><ul class="nav-list"><li><a href="index.html">Home</a></li><li><a class="current" aria-current="page" href="about.html">About Us</a></li><li><a href="resources.html">Implicit Bias</a></li><li><a href="techhero.html">Tech Heroes</a></li><li><a href="teachable-machine.html">Teachable Machine</a></li></ul></nav>
+ <nav aria-label="Main navigation"><ul class="nav-list"><li><a href="index.html">Home</a></li><li><a class="current" aria-current="page" href="about.html">About</a></li><li><a href="resources.html">Implicit Bias</a></li><li><a href="techhero.html">Tech Heroes</a></li><li><a href="teachable-machine.html">Teachable Machine</a></li></ul></nav>
  </div></header>
 
-		<main class="page-width site-content"><section class="inner-hero"><span class="eyebrow">LIS 500 · THE TEAM</span><h1>The people behind<br>the project.</h1><p>Two students exploring how technical decisions affect real people.</p></section>
+		<main id="main-content" class="page-width site-content"><section class="inner-hero"><span class="eyebrow">LIS 500 · PROJECT AUTHOR</span><h1>The person behind<br>the final project.</h1><p>Exploring how technical decisions affect real people.</p></section>
 			<!-- AU: I reviewed this page after our first iteration and kept the same navigation, heading order, and shared CSS structure used on the rest of the site. I also checked that both bios stay readable when the grid stacks on smaller screens. -->
 			<section class="intro-section">
-				<h2>Who we are</h2>
+				<h2>About the project</h2>
 				<p>
-					We are two students in LIS 500: Code and Power at UW–Madison. This site builds on our first
-					project, where we reflected on our own identities and how they shape the way we experience technology.
+					This site was developed for LIS 500: Code and Power at UW–Madison. It builds on the earlier course projects about identity and technology. Project 3 is an individual final submission.
 				</p>
 			</section>
 
 			<!-- LS: the grid that holds both of our bios. The column stuff is handled in the CSS (.team-grid) -->
-			<section class="team-grid" aria-label="Team members">
+			<section class="team-grid solo-team" aria-label="Project author">
 				<article class="team-member">
-					<h3>Lathika Suresh</h3>
-					<p class="role">Computer Science, UW–Madison</p>
-					<p>I'm studying computer science, and I'm especially interested in AI, software, and
-						product management. I like the technical side of building things, but I'm just as curious about
-						why some products succeed and how people actually use them. AI is my favorite area right now
-						because it went from something new to something almost everyone uses so quickly. Most of my CS
-						classes focus on the code itself, so I wanted a class that looks at how technology affects people
-						and society.</p>
-					<p>Taking the implicit bias test and reading about intersectionality made me realize that the people
-						building a product don't always share the experiences of the people using it, and that gap, along
-						with bias, can end up built right into technology like AI.</p>
-				</article>
-
-				<article class="team-member">
-					<h3>Anirudha Ugile</h3>
+					<h3>Anirudha Ugile<sup>*</sup></h3>
 					<p class="role">Computer Science, UW–Madison</p>
 					<p>I'm a CS student at UW–Madison. I'm mostly interested in how software actually gets built, and
 						all the small decisions that go into it, like what data you use or who you test it on. In most of
@@ -72,8 +58,9 @@
 					intersectionality for the first time.
 				</p>
 			</section>
+		<p class="team-note"><strong>* Project update:</strong> Lathika Suresh contributed to the earlier collaborative coursework but withdrew from the course on November 23, 2026, due to health circumstances communicated to Professor Royston. Project 3 was completed as an individual project with the professor’s approval.</p>
 		</main>
 
-		<footer class="site-footer"><div class="page-width footer-inner"><div><strong>LIS 500 / Code and Power</strong><p>A student-built project at the University of Wisconsin–Madison.</p></div><div><p>Anirudha Ugile &amp; Lathika Suresh</p><a href="teachable-machine.html">Try Project 3</a></div></div></footer>
+		<footer class="site-footer"><div class="page-width footer-inner"><div><strong>LIS 500 / Code and Power</strong><p>A student-built project at the University of Wisconsin–Madison.</p></div><div><p>Anirudha Ugile · Final project</p><a href="teachable-machine.html">Try Project 3</a></div></div></footer>
 	</body>
 </html>
