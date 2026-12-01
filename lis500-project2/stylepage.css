@@ -727,3 +727,15 @@ a:focus {
  .site-refresh .feature-tile-heroes:hover .lens-instrument,.site-refresh .feature-tile-heroes:focus-within .lens-instrument { animation:lens-search 1.6s ease-in-out infinite; }
  .site-refresh .feature-tile-heroes:hover .lens-target,.site-refresh .feature-tile-heroes:focus-within .lens-target { animation:tile-pulse 1.6s ease-in-out infinite; }
 }
+
+/* Restore compact hero treatment and align concentric author artwork. */
+.site-refresh .home-heading.compact-hero { background:#102f35; border-radius:14px; padding:clamp(24px,3.2vw,38px); margin-bottom:26px; }
+.site-refresh .compact-hero .section-eyebrow { color:#a5dfd4; margin:0; }
+.site-refresh .compact-hero h1 { color:#fff; }
+.site-refresh .compact-hero h1 span { color:#a5dfd4; }
+.site-refresh .compact-hero p:not(.section-eyebrow) { color:#dbece8; }
+.site-refresh .compact-hero .hero-cta { display:inline-block; margin-top:16px; }
+.site-refresh .tile-art-team .portrait-group { box-sizing:border-box; width:100px; height:100px; padding:0; margin-bottom:20px; display:grid; place-items:center; }
+.site-refresh .tile-art-team .portrait-group::before { box-sizing:border-box; inset:0; width:100%; height:100%; transform:none; }
+.site-refresh .tile-art-team .portrait-group .portrait-a { box-sizing:border-box; width:84px; height:84px; aspect-ratio:1; border:4px solid #eaf5f1; border-radius:50%; transform:none; }
+.site-refresh .feature-tile:hover .portrait-group .portrait-a { transform:scale(1.04); }
