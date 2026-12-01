@@ -632,3 +632,6 @@ a:focus {
  .site-refresh .home-hero,.site-refresh .inner-hero,.site-refresh .tm-hero,.site-refresh .topic-grid .feature-tile { animation:none!important; transition:none!important; }
  .site-refresh .feature-tile:hover .model-art span { animation:none; }
 }
+
+/* Project 3 responsive demonstration video */
+.tm-final-work iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; }
