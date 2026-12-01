@@ -70,15 +70,78 @@
 				<article><h3>What happened in the first version?</h3><p>Our original model had only two classes. It sometimes labeled a phone as a notebook and an empty chair as a water bottle, even with high confidence.</p></article>
 				<article><h3>What changed?</h3><p>We added an Other / Neither class and expanded the training data. That gives the model an additional possible output, but it does not eliminate mistakes or guarantee performance on unfamiliar images.</p></article>
 			</div>
-			<p class="tm-small">Questions to investigate: Does the model learn the objects or the room and hands around them? Does it behave differently on another device or under different lighting? These tests matter more than a high prediction score on a familiar example.</p>
+			<p class="tm-small">Questions to investigate: Does the model learn the objects or the room and hands around them? Does it behave differently on another device or under different lighting? These tests matter more than a high prediction score on a familiar example. Based on peer feedback, try the same object with and without your hand visible, change the background while keeping the object constant, and present an unfamiliar object to test whether Other / Neither receives the highest score.</p>
 		</section>
 
 		<section class="tm-section tm-final-work" aria-labelledby="tm-final-title">
 			<div class="tm-section-heading"><div><span class="tm-section-index">04 / FINAL DOCUMENTATION</span><h2 id="tm-final-title">Analysis and demonstration</h2></div><p>Independent final submission</p></div>
-			<div class="tm-two-column">
-				<div><h3>Project statement</h3><p>The final project statement is written independently by Anirudha Ugile and will document the design decisions, testing outcomes, iteration process, and connections to Joy Buolamwini's <em>Unmasking AI</em>.</p></div>
-				<div><h3>Video and disclosure</h3><p>The recorded demonstration and any additional dataset documentation will be added here.</p></div>
-			</div>
+			<!-- AU: Project statement supplied in the final Word document; HTML formatting assisted by ChatGPT. -->
+			<div class="tm-two-column"><div><h3>Project statement</h3><p><a href="#project-statement">Read the full project statement</a> below.</p></div><div><h3>Demonstration video</h3><p>The recorded demonstration will be added here.</p></div></div>
+			<article id="project-statement" class="tm-project-statement"><h3>Project 3: What Does a Machine See?</h3>
+<h4>Introduction</h4>
+<p>In Project 3, I built an image classifier for distinguishing water bottles and notebooks from other objects using Google Teachable Machine. My purpose for the project was to build more than just a working machine learning model. I sought to deepen my understanding of how artificial intelligence models are taught, how bias may infect a model, and why it is not always wise to trust an AI model's output.</p>
+<p>I picked water bottles and notebooks because they are everyday items that would be easy for college students to supply images of. Although distinguishing between these two seemingly unrelated items is an easy task for our brains, I felt that a machine might have more trouble distinguishing between them. As humans, we view and categorize items based upon how they look, what they are used for, and our memories of those objects, whereas a computer model will focus on any and all correlations within the dataset it has been given. With this project, I hoped to analyze these differences while making reference to Joy Buolamwini's Unmasking AI and to the topics of implicit bias and intersectionality that have been covered in this class.</p>
+<h4>Data Collection and Model Development</h4>
+<p>To create the image classifier, I used Google Teachable Machine. Using Google Teachable Machine allowed me to capture my own images with my webcam, sort them into classes, train a machine learning model, and then export that trained model for use on a webpage.</p>
+<p>The original version of the model had only two classes: water bottle and notebook. For the first version, I captured 138 images of water bottles and 164 images of notebooks. This was sufficient to train a functional classifier, but I was curious about what the model would do when shown something that was not a water bottle or a notebook.</p>
+<p>For the next version, I increased my training data significantly, adding a third class called Other/Neither. In total, my final model contained 3,202 original image samples, as shown here:</p>
+<ul>
+<li>Water bottle: 1,094 images</li>
+<li>Notebook: 703 images</li>
+<li>Other/Neither: 1,405 images</li>
+</ul>
+<p>None of these images were downloaded from the web or AI-generated. I gathered all these samples myself through my webcam. Collecting my own images gave me more control over the training, and I gained a better appreciation of the human work required to build an ML dataset.</p>
+<p>At the same time, having thousands of samples does not guarantee a dataset's representativeness. Samples taken one after another with a webcam can be so alike that the differences between them are marginal, both in terms of the objects themselves and their positioning in relation to their surroundings.</p>
+<h4>Model Limitations and Iteration</h4>
+<p>During development, perhaps the most interesting observation was just how confidently a classifier could be wrong.</p>
+<p>As the initial model only had two classes, when asked to classify an object that was neither of those objects, it would always assign it to one of its known classes, sometimes by mistake. Presenting a phone to the initial model resulted in it categorizing the object as a notebook, and an empty chair could register as a water bottle. Some of these predictions registered high confidence levels, as I observed from the results.</p>
+<p>This demonstrated what I already knew about classification machine learning models. A classifier is not really identifying the true identity of the input data, but rather ranking the scores of known classes and picking the one with the highest score.</p>
+<p>I created a catch-all class named Other/Neither that provided the model with a different option to select if it encountered an image that wasn't similar to either of the original objects.</p>
+<p>While adding this category goes some way toward fixing the initial issue, it's not a perfect solution. It would be impossible for the Other/Neither category to contain samples of every object a person could potentially hold up to a camera. An unknown object may, in fact, resemble a category in the original set and be classified as such.</p>
+<p>It's machine learning improvement by iteration in its purest form! An engineer observes the predictions of a classifier, notices new and unexpected cases, modifies datasets, and then evaluates improvements against the undesired classification instances.</p>
+<h4>Website Design and User Experience</h4>
+<p>While developing the ML model, I also implemented the model on our LIS 500 website with the help of HTML, CSS, and JavaScript in conjunction with the Teachable Machine libraries.</p>
+<p>My intention with the site was to create an interactive demo, but also something that is at least a little bit informative. Rather than simply outputting a category, I thought it would be more interesting to output scores for all three classes. This lets the user see how the model reacts to various inputs and also watch how its confidence levels fluctuate.</p>
+<p>Additionally, I included a prompt encouraging users to try out objects in various lighting conditions, at multiple angles, and with unknown objects. This was important because I did not want users to be led to the assumption that the classifier always works, hence the emphasis on testing in different scenarios.</p>
+<p>Another important decision in the design process was to provide explanations of the ML model's prediction limitations. It is explained on the site that prediction percentages are not a measure of accuracy and that even a high-confidence prediction can be incorrect.</p>
+<p>In terms of usability, I have tried to make the navigation consistent, the typeface easy to read, the contrast good, and the input from the camera and output from the model clearly separated. I also added start/stop controls for the camera so that it does not request access automatically upon page load.</p>
+<p>Machine learning can often seem somewhat opaque to non-expert users, and in order to mitigate this, I attempted to address some aspects of responsible technology design through my interface and the model.</p>
+<h4>Connections to Unmasking AI</h4>
+<p>Among the important notions from Unmasking AI by Joy Buolamwini is the coded gaze. She explains it as the way in which, in the building of systems, the priorities, presuppositions, and prejudices of the coders of the systems are implanted into those systems.</p>
+<p>She speaks from experience in using computer vision, and there has not been equality in the success of vision technologies to date. One vital instance that Buolamwini cites, and that struck me, involves a facial detection system. Her testing revealed that it struggled to detect her face until she donned a white mask, in which case it registered the face without a glitch.</p>
+<p>She says such findings counter the view that technologies can be neutral in nature. At first sight, a machine learning algorithm appears to have an unprejudiced approach to its findings because numbers are at play. In fact, the datasets gathered and sorted into categories, the focus on particular data, and the approaches used for testing are all dictated by humans.</p>
+<p>With regard to these concerns, a much simpler example presented itself when I worked on a classification model for my own project. When my first classifier mistakenly classified a chair as a water bottle, I was made aware that, in designing a model, the developer's narrow perspective is liable to influence the design of that model.</p>
+<p>Misclassifying a water bottle obviously isn't on the same scale of importance as an automated facial recognition system misidentifying an individual, but the problem of the system being bounded by its dataset remains relevant to both instances.</p>
+<p>In the case of facial analysis systems failing to accurately recognize or, worse, misidentify individuals, particularly where algorithmic models have been used in making decisions on employment, education, medical treatment, or law enforcement, there can be severe effects on people's lives. It becomes important that such assumptions are carefully scrutinized.</p>
+<h4>Implicit Bias and Intersectionality</h4>
+<p>Through working on the project, I also learned more about how implicit bias makes its way into software.</p>
+<p>When gathering pictures, those involved in making the software choose pictures to add to the collection, as well as pictures to leave out. Such selections may have nothing to do with conscious discrimination, yet they affect how a program functions in the end.</p>
+<p>For example, if the water bottle photos I have are largely of one specific style of bottle, then the model may end up being more competent when it comes to recognizing that style over other types of water bottles with varying shapes, colors, and materials. Equally, if the notebook photos were taken in a specific setting, the model could learn to associate features of that setting with notebooks.</p>
+<p>Neither of the above two cases needs to involve any conscious negative bias from me as the creator of the program.</p>
+<p>It is useful to reflect on the outcomes of learning systems through the lens of intersectionality as well. A study called Gender Shades by Buolamwini and Timnit Gebru looked into how facial classification systems perform across groups of different genders and skin types, showing the significance of such a consideration over a one-dimensional measure.</p>
+<p>An aggregate number may mask significant disparities in the performance of systems across groups. It is easy to get the impression that the accuracy of the system is acceptable by looking at an aggregated figure across all the individuals in the population, while the performance for certain groups may remain very poor.</p>
+<p>My model, for instance, is not about classifying people or demographic categories, but I would do well to heed such caution anyway. If I evaluate my system only through tests run in specific conditions, I might be failing to comprehend its shortcomings.</p>
+<p>A combination of different, less advantageous, or challenging situations could potentially reveal unexpected behavior in the model.</p>
+<h4>Peer Feedback and Further Improvements</h4>
+<p>The comments from my classmates helped refine my project and identify its limits.</p>
+<p>Josephine Vogel posed an important question about whether the object recognizer was actually recognizing objects or recognizing other cues, such as the position of the hands or the context of the room in which the objects were located.</p>
+<p>Ethan Moua asked whether there was enough variety in the samples in the Other/Neither class that an object unknown to the recognizer would truly be classified as Other or whether it would simply be classified into the category it most closely resembled.</p>
+<p>I had already considered testing the recognizer on inputs that were outside the bounds of what it was intended for.</p>
+<p>Responding to that input and reflecting on my own earlier observations that have been critical to refining the model's predictions, I am now including encouragement on the final version of the website to experiment with different object categories, lighting, and environments. This might help in identifying whether the recognizer places too much emphasis on contextual features.</p>
+<p>Further data could be captured from different devices, locations, and lighting conditions in future versions. Also, a test set that would include images not used in training would allow me to calculate recognition accuracy and identify patterns of misclassification.</p>
+<h4>Conclusion</h4>
+<p>Artificial intelligence is about far more than simply training a model and displaying a prediction. Everything from the selection of training and testing data to the design of the interface impacts the decisions an AI makes and the meaning of its predictions.</p>
+<p>The key learning for me from Unmasking AI is that one should not be quick to assume that a system is either neutral or objective. It is the obligation of those building systems to consider what a system is capable of, what it isn't, the potential for bias, and how they communicate all of this to their users.</p>
+<p>My image classification project is a comparatively straightforward and educational experiment, but it shows how even the simplest kind of model can go spectacularly wrong and project confidence while doing so. Its capability has improved by having much more training data and an extra class to categorize images in, but it is in no way guaranteed to perform well.</p>
+<p>In summary, the development of a responsible machine learning pipeline requires iterative assessment, transparent practices, and inclusive datasets. It also entails consideration of the downstream impacts of choices in algorithms. Through this project, I found an opportunity to link the technicalities of building an AI application to the broader ethical and societal issues raised in LIS 500.</p>
+<h4>References</h4>
+<ul>
+<li>Buolamwini, Joy. Unmasking AI: My Mission to Protect What Is Human in a World of Machines. Random House, 2023.</li>
+<li>Buolamwini, Joy, and Timnit Gebru. Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification. 2018.</li>
+<li>Google Teachable Machine.</li>
+<li>LIS 500 course materials and Project 3 peer feedback.</li>
+</ul>
+</article>
 		</section>
 
 		<section class="tm-section tm-resources" aria-labelledby="tm-resources-title">
@@ -92,7 +155,7 @@
 		<section class="tm-section" aria-labelledby="tm-disclosure-title">
 			<div class="tm-section-heading"><div><span class="tm-section-index">06 / TRANSPARENCY</span><h2 id="tm-disclosure-title">Generative AI use disclosure</h2></div></div>
 			<p>Generative AI (ChatGPT) was used to help develop and improve the website's HTML, CSS, JavaScript, layout, navigation, responsiveness, webcam controls, and live prediction display. The code and visual interface were edited through GitHub. The image samples were collected using Teachable Machine's webcam rather than generated by AI, and the classifier was trained using Google Teachable Machine.</p>
-			<p>The website's AI-assisted design work included requests to embed the exported model, build a three-class live classifier, improve navigation across pages, redesign the visual presentation, make cards clickable, and add graphics and subtle animation. The final analysis is required to be the student's own original writing, not generative-AI-produced analysis.</p>
+			<p>The website's AI-assisted design work included requests to embed the exported model, build a three-class live classifier, improve navigation across pages, redesign the visual presentation, make cards clickable, and add graphics and subtle animation. With instructor permission, ChatGPT assisted with an initial analysis draft. The student revised it in their own words, used ChatGPT for grammar and clarity corrections, and supplied the final Word document for HTML integration.</p>
 			<p>Relevant implementation history is available in the <a href="https://github.com/anirudhaugile/anirudhaugile.github.io/commits/main/lis500-project2" target="_blank" rel="noopener noreferrer">GitHub commit history</a>. ChatGPT prompt conversation links should also be included with the final disclosure.</p>
 		</section>
 	</main>
